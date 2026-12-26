@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --size: 1em;
+}
+
+body {
+  font-family: georgia, serif;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 60em;
+  margin: 2em auto;
+}
+
+input {
+  display: block;
+  font: inherit;
+  font-size: 1.25rem;
+  margin: 0 auto;
+  padding: 0.5rem;
+  width: 100%;
+  max-width: 20em;
+}
+
+output {
+  display: block;
+  margin: 2em 0;
+}
+
+.output--mirror,
+.output--mirror .regular-char {
+  transform: scaleX(-1);
+}
+
+.char {
+  display: inline-block;
+  margin: 0.25em;
+  text-align: center;
+}
+
+.braille-char {
+  --color: #ccc;
+  --dot-size: calc(0.2 * var(--size));
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  width: calc(2 * var(--size));
+  height: calc(3 * var(--size));
+}
+
+.braille-char--empty {
+  --color: #eee;
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.row::before,
+.row::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  /* transform: translate(calc(-0.5 * var(--dot-size)) calc(-0.5 * var(--dot-size))); */
+  width: var(--dot-size);
+  height: var(--dot-size);
+  background-color: var(--color);
+  border-radius: 50%;
+}
+
+.row::after {
+  left: 75%;
+}
+
+.row--1::after,
+.row--2::before,
+.row--3::before,
+.row--3::after {
+  --color: black;
+  --dot-size: calc(0.5 * var(--size));
+}
